@@ -24,24 +24,48 @@ driver = webdriver.Chrome(
 driver.get('https://demoqa.com/checkbox')
 #  Устанавливаем размер окна
 driver.set_window_size(920,1080)
+time.sleep(1)
+
+print('_'*20)
+#  Найдем чек-бокс "Home" по CSS-селектору
+home_box = driver.find_element(By.CSS_SELECTOR, "span.rc-tree-checkbox")
+
+#  Кликнем в чек-боксе "Home"
+home_box.click()
+print('Check-box Home" is clicked or declicked')
+#  Проверим, что чек-бокс "Home" отмечен (ожидаемый результат)
+assert ("rc-tree-checkbox-checked" in home_box.get_attribute("class")) == True, 'Чек-бокс "Home" должен быть отмечен'
+print('Check-box "Home" is selected')
 time.sleep(3)
 
-#  Поставим галочку в чек-боксе "Home"
-driver.find_element(By.XPATH, "//span[@role='checkbox']").click()
-time.sleep(1)
-driver.find_element(By.XPATH, "//span[@role='checkbox']").is_selected()
-print('Check-box "Home" selected')
-time.sleep(5)
+#  Кликнем в чек-боксе "Home"
+home_box.click()
+print('Check-box "Home" is clicked or declicked')
+#  Проверим, что чек-бокс "Home" НЕотмечен (ожидаемый результат)
+assert ("rc-tree-checkbox-checked" in home_box.get_attribute("class")) == False, 'Чек-бокс "Home" должен быть НЕотмечен'
+print('Check-box "Home" is NOT selected')
 
-#  Раскроем список
-driver.find_element(By.XPATH, "/html/body/div/div/div/div/div[2]/div[1]/div[1]/div[3]/div/div/div/div[1]/span[2]").click()
+print('_'*20)
 time.sleep(5)
-print('List expanded')
+#  Найдем элемент, раскрывающий список/дерево, по CSS-селектору
+tree_switcher = driver.find_element(By.CSS_SELECTOR, "span.rc-tree-switcher")
 
-#  Проверим проставленность галочек в чек-боксах в раскрывшемся списке
-driver.find_element(By.XPATH, "//span[@aria-label='Select Desktop']").is_selected()
-print('Check-box "Desktop" selected')
-driver.find_element(By.XPATH, "//span[@aria-label='Select Documents']").is_selected()
-print('Check-box "Documents" selected')
-driver.find_element(By.XPATH, "//span[@aria-label='Select Downloads']").is_selected()
-print('Check-box "Downloads" selected')
+#  Кликнем по элементу, раскрывающему список/дерево
+tree_switcher.click()
+print('Click to open tree')
+#  Проверим, что элемент, раскрывающий список/дерево, находится в режим "open" (ожидаемый результат)
+assert ("rc-tree-switcher rc-tree-switcher_open" in tree_switcher.get_attribute("class")) == True, 'Список должен значится открытым'
+print('Tree is open')
+time.sleep(3)
+
+#  Кликнем по элементу, скрывающему список/дерево
+tree_switcher.click()
+print('Click to hide tree')
+
+#  Проверим, что элемент, раскрывающий список, находится в режим "close" (ожидаемый результат)
+assert ("rc-tree-switcher rc-tree-switcher_close" in tree_switcher.get_attribute("class")) == True, 'Список должен значится cкрытым'
+print('Tree is hide')
+
+time.sleep(5)
+#  Закрываем браузер
+driver.close()
